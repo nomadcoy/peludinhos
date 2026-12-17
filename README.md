@@ -1,6 +1,6 @@
 # Peludinhos
 
-**Pôquer chinês de ex-faicheiros — online, de graça e 100% livre.**
+**Pôquer chinês de ex-faficheiros — online, de graça e 100% livre.**
 
 52 cartas, 4 lugares, 13 na mão. O jogo que nasceu nos corredores da UFMG e virou lenda nas mesas do Peludinho, agora num app pra jogar com a turma de qualquer lugar: 4 humanos, ou 1–3 humanos e o resto no CPU.
 
