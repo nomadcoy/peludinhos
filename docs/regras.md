@@ -58,7 +58,7 @@ Preenche aqui conforme o Jaspion for confirmando/corrigindo (ou abre uma issue):
 - [ ] #9 o 2 entra em sequência
 - [ ] #12 fim de jogo e pontuação
 - [ ] #14 Ronaldo tem poder?
-- [ ] #15 existe algum valor originário do truco? (p.ex.: 7 de ouros ou zap têm valor especial?)
+- [ ] existe algum valor originário do truco? (p.ex.: 7 de ouros ou zap têm valor especial?)
 - [ ] Jargões e nomes de jogadas (o que mais a mesa fala?)
 - [ ] Regras que faltaram (algo sobre "bomba", "mambaia", contagem de cartas, revanche?)
 
