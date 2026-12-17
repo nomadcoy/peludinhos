@@ -27,10 +27,10 @@ Legenda: **Hoje** = como o app tá programado.
 | 4 | Quem passa pode voltar a jogar na mesma rodada? | **Não.** Quem passou fica de fora até a mesada limpar (estilo Big Two) | `game.py` (`_advance`) |
 | 5 | Quando a mesada "limpa"? | Quando todos os outros 3 passam. Quem jogou por último lidera a próxima rodada com qualquer arranjo | `game.py` (`_advance`) |
 | 6 | Naipes desempatam? | **Não.** Naipes só definem quem abre (3♦). Arranjos de mesmo valor não se matam | `rules.py` (`beats`) |
-| 7 | Quais são os arranjos de 5? | Sequência, flush, full house e straight flush — **quadra não existe** ✅ (Jaspion, 17/12/2026). 4 iguais + 1 carta é jogada inválida | `rules.py` (`classify`) |
+| 7 | Quais são os arranjos de 5? | Sequência, flush, full house e straight flush — **quadra não existe** (Jaspion, 17/12/2026). 4 iguais + 1 carta é jogada inválida | `rules.py` (`classify`) |
 | 8 | Arranjo de 5 de um tipo mata arranjo de 5 de outro? | **Sim, pela hierarquia do pôquer:** sequência < flush < full house < straight flush | `rules.py` (`beats`, flag `cross_category_five`) |
 | 9 | O 2 pode entrar em sequência? | **Sim**, como carta mais alta (ex.: J-Q-K-A-2). A menor sequência é 3-4-5-6-7 | `rules.py` (flag `allow_two_in_straight`) |
-| 10 | Existe arranjo de 4 cartas? | **Não.** 4 iguais só formariam quadra, que não existe no jogo ✅ | `rules.py` (`classify`) |
+| 10 | Existe arranjo de 4 cartas? | **Não.** 4 iguais só formariam quadra, que não existe no jogo | `rules.py` (`classify`) |
 | 11 | Como desempata full house / flush? | Full house: pelo valor do trio, depois par. Flush: carta mais alta, depois a segunda, etc. | `rules.py` (`classify`) |
 | 12 | Quando a partida acaba? | Quando alguém esvazia a mão, **vence na hora**. Não continua pra decidir 2º e 3º lugar | `game.py` (`play`) |
 | 13 | Existe pontuação/placar? | **Não** ainda. O fim de jogo mostra só quem bateu e quantas cartas sobraram pra cada um | `server.py` / `web/app.js` |
