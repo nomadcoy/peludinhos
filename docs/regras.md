@@ -1,12 +1,12 @@
 # Regras do Peludinhos
 
-> Documento vivo. O que o Jaspion passou tá na seção 1; o que o app decidiu sozinho pra poder rodar tá na seção 2, esperando validação.
+> Documento vivo. O que o Jaspion passou tá na seção 1; o que decidimos sozinho pra poder rodar tá na seção 2, esperando validação.
 
-## 1. Regras passadas pelo Jaspion ✅
+## 1. Regras passadas pelo Jaspion
 
 - **Baralho:** um baralho completo (52 cartas), sem coringa.
-- **Jogadores:** 4 pessoas. Todas as cartas são divididas entre elas — 13 pra cada.
-- **Quem começa:** quem tem o **3 de ouros** — a *mambaia*, a menor carta do jogo.
+- **Jogadores:** 4 pessoas. Todas as cartas são divididas entre elas, 13 pra cada.
+- **Quem começa:** quem tem o **3 de ouros**, a *mambaia*, a menor carta do jogo.
 - **Ordem:** depois do primeiro, cada um joga na sequência de onde está sentado.
 - **Arranjos:** pode-se jogar arranjos de **2, 3 ou 5 cartas**, assim como **só uma** carta.
 - **Sem quadra:** não existe arranjo de quadra (4 iguais + kicker). Os arranjos de 5 são **sequência, flush, full house e straight flush** (confirmado pelo Jaspion em 17/12/2026).
@@ -15,9 +15,9 @@
 - **Online:** mesas com 4 pessoas; 1, 2 ou 3 podem ser humanos, o resto joga no computador.
 - **Jargão:** *dru-dru* = dupla; *mambaia* = 3♦; *Ronaldo* = dama de paus (Q♣).
 
-## 2. Decisões de implementação — validar com o Jaspion ❓
+## 2. Decisões de implementação, validar com o Jaspion e com a turma da China
 
-Legenda: **Hoje** = como o app está programado. Se o Jaspion responder diferente, a gente muda o motor e os testes.
+Legenda: **Hoje** = como o app tá programado. 
 
 | # | Pergunta | Hoje no app | Onde mexe |
 |---|----------|-------------|-----------|
@@ -32,19 +32,19 @@ Legenda: **Hoje** = como o app está programado. Se o Jaspion responder diferent
 | 9 | O 2 pode entrar em sequência? | **Sim**, como carta mais alta (ex.: J-Q-K-A-2). A menor sequência é 3-4-5-6-7 | `rules.py` (flag `allow_two_in_straight`) |
 | 10 | Existe arranjo de 4 cartas? | **Não.** 4 iguais só formariam quadra, que não existe no jogo ✅ | `rules.py` (`classify`) |
 | 11 | Como desempata full house / flush? | Full house: pelo valor do trio, depois par. Flush: carta mais alta, depois a segunda, etc. | `rules.py` (`classify`) |
-| 12 | Quando a partida acaba? | Quando alguém esvazia a mão — **vence na hora**. Não continua pra decidir 2º e 3º lugar | `game.py` (`play`) |
+| 12 | Quando a partida acaba? | Quando alguém esvazia a mão, **vence na hora**. Não continua pra decidir 2º e 3º lugar | `game.py` (`play`) |
 | 13 | Existe pontuação/placar? | **Não** ainda. O fim de jogo mostra só quem bateu e quantas cartas sobraram pra cada um | `server.py` / `web/app.js` |
-| 14 | O "Ronaldo" (Q♣) tem poder especial? | **Não** — por enquanto é só apelido de mesa (aparece etiquetado no app) | `cards.py` (`RONALDO`) |
-| 15 | A mambaia pode ser usada em arranjo? | **Sim** — desde que o arranjo de abertura a contenha (ver #2) | `game.py` |
+| 14 | O "Ronaldo" (Q♣) tem poder especial? | **Não**, por enquanto é só apelido de mesa (aparece etiquetado no app) | `cards.py` (`RONALDO`) |
+| 15 | A mambaia pode ser usada em arranjo? | **Sim**, desde que o arranjo de abertura a contenha (ver #2) | `game.py` |
 | 16 | Empate de quem começa? | Impossível: só existe um 3♦ | `game.py` (`deal`) |
 
 ### Termos que o app usa (ajustar se o jargão da mesa for outro)
 
-- **Mesada limpa** — rodada encerrada porque todos passaram.
-- **Bateu / PELUDINHOS!** — alguém esvaziou a mão e venceu.
-- **Caiu — CPU segura as pontas** — jogador desconectou e o computador joga a mão até ele voltar.
+- **Mesada limpa**: rodada encerrada porque todos passaram.
+- **Bateu / PELUDINHOS!**: alguém esvaziou a mão e venceu.
+- **Caiu, CPU segura as pontas**: jogador desconectou e o computador joga a mão até ele voltar.
 
-## 3. Ata de validação com o Jaspion
+## 3. Ata de validação com o Jaspion e turma da China
 
 Preenche aqui conforme o Jaspion for confirmando/corrigindo (ou abre uma issue):
 
@@ -58,7 +58,8 @@ Preenche aqui conforme o Jaspion for confirmando/corrigindo (ou abre uma issue):
 - [ ] #9 o 2 entra em sequência
 - [ ] #12 fim de jogo e pontuação
 - [ ] #14 Ronaldo tem poder?
+- [ ] #15 existe algum valor originário do truco? (p.ex.: 7 de ouros ou zap têm valor especial?)
 - [ ] Jargões e nomes de jogadas (o que mais a mesa fala?)
 - [ ] Regras que faltaram (algo sobre "bomba", "mambaia", contagem de cartas, revanche?)
 
-_Última atualização: 17/12/2026 — quadra removida do motor, do bot e do app._
+_Última atualização: 17/12/2026 —> quadra removida do motor, do bot e do app.
