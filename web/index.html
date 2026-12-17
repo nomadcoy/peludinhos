@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PELUDINHOS — pôquer chinês de ex-faficheiros</title>
+  <meta name="description" content="Peludinhos: pôquer chinês brasileiro, online e de graça. 4 lugares na mesa, CPUs pra completar, 100% open source.">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <span class="bd-leaf bd-leaf-1"></span>
+    <span class="bd-leaf bd-leaf-2"></span>
+    <img class="bd-joint" src="assets/joint.svg" alt="">
+    <span class="bd-text bd-t1">PELUDINHOS</span>
+    <span class="bd-text bd-t2">É PROIBIDO PROIBIR</span>
+    <span class="bd-text bd-t3"></span>
+    <span class="bd-text bd-t4">FOI EMPATE, VÉI</span>
+    <span class="bd-marker bd-m1">ESPAÇO RESERVADO PARA COLADORES DE MELECA</span>
+    <span class="bd-marker bd-m2">VOU CAGAR NO 4º andar</span>
+    <span class="bd-pixo bd-p1">FODA-SE O JORGE ALEXANDRE</span>
+    <span class="bd-pixo bd-p2">BOLA UM PÁ NÓIS</span>
+  </div>
+
+  <main id="screen-home" class="screen home">
+    <div class="home-top">
+      <span>edição 0.1</span>
+      <span>100% livre</span>
+      <span>BH / UFMG</span>
+      <span>sem aposta</span>
+    </div>
+
+    <header class="hero">
+      <div class="logo-wrap">
+        <div class="splat" aria-hidden="true"></div>
+        <h1 class="logo">PELUDINHOS</h1>
+      </div>
+      <p class="tagline-marker">pôquer chinês de ex-faficheiros</p>
+      <p class="lede">52 cartas, 4 lugares, 13 na mão. O jogo que nasceu nos momentos de total vagabundagem na UFMG e virou lenda nas mesas do Peludinho, agora online, de graça e livre.</p>
+      <p class="tribute"><b>Em memória do Peludinho</b>, que amava esse jogo. A mesa é dele.</p>
+    </header>
+
+    <section class="home-grid">
+      <div class="zine taped home-panel">
+        <h2 class="panel-title">ENTRA NA MESA</h2>
+        <label class="field">
+          <span class="field-label">seu apelido</span>
+          <input id="input-name" type="text" maxlength="18" placeholder="ex.: Jaspion" autocomplete="nickname">
+        </label>
+        <button class="btn btn-yellow btn-big" data-action="solo">JOGAR SOLO <small>3 CPUs</small></button>
+        <div class="join-row">
+          <input id="input-code" type="text" maxlength="6" placeholder="CÓDIGO" autocomplete="off" spellcheck="false" aria-label="Código da mesa">
+          <button class="btn" data-action="join">ENTRAR</button>
+        </div>
+        <button class="btn btn-ghost-dark" data-action="create">CRIAR MESA PRA TURMA</button>
+        <p class="panel-note">cria a mesa, manda o código de 4 letras pro pessoal e completa o resto com CPU.</p>
+      </div>
+
+      <div class="zine taped tape-blue howto">
+        <h2 class="panel-title">COMO JOGA</h2>
+        <ul class="rules-list">
+          <li><b>52 cartas</b> divididas pra 4 pessoas — 13 pra cada, sem coringa.</li>
+          <li>Quem tem o <b>3♦ (a mambaia)</b> abre o jogo. A vez anda no sentido da mesa.</li>
+          <li>Manda <b>1, 2, 3 ou 5 cartas</b>: carta, <b>dru-dru</b>, trio ou um arranjo de pôquer (sequência, flush, full house ou straight flush — <b>quadra não existe</b>).</li>
+          <li>Pra <b>matar</b>, tem que ser do mesmo tamanho e maior. Dru-dru só cai pra dru-dru.</li>
+          <li>Ninguém matou? <b>Mesada limpa</b> e quem mandou a última lidera de novo. Quem bater primeiro grita <b>PELUDINHOS!</b></li>
+        </ul>
+        <p class="panel-note">jargão da casa: 3♦ é <b>mambaia</b>, dupla é <b>dru-dru</b> e a dama de paus é o <b>Ronaldo</b>. Regras em validação com o Jaspion — <code>docs/regras.md</code>.</p>
+      </div>
+    </section>
+
+    <section class="memorial" aria-labelledby="memorial-title">
+      <span class="memorial-bg" aria-hidden="true">PELUDO</span>
+      <div class="memorial-inner">
+        <div class="memorial-photo taped">
+          <img src="assets/peludinho-1.jpg" alt="Peludinho de capuz e óculos brancos, sob luz azul e vermelha" loading="lazy">
+        </div>
+        <div class="memorial-copy">
+          <p class="memorial-kicker">// homenagem //</p>
+          <h2 class="memorial-title" id="memorial-title">A MESA É DELE</h2>
+          <p class="memorial-marker">Peludinho, o rei da mambaia</p>
+          <p class="memorial-text">Ele amava esse jogo. Juntava a turma, segurava a mesa cheia e ria de todo mundo — inclusive de si. O Peludinhos nasceu pra isso: pra mesa nunca ficar vazia.</p>
+          <p class="memorial-text">Cada partida daqui é um pouco dele. <b>Joga uma por ele.</b></p>
+          <p class="memorial-sign">— a maloca</p>
+        </div>
+        <figure class="memorial-polaroid">
+          <img src="assets/peludinho-2.jpg" alt="Peludinho sorrindo, de óculos, fazendo um gesto provocador com a mão" loading="lazy">
+          <figcaption>presente em toda mesa</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="home-footer">
+      <span>open source (MIT)</span> • <span>sem fins lucrativos</span> • <span>feito na maloca em BH</span>
+    </footer>
+  </main>
+
+  <main id="screen-room" class="screen room hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-mini">PELUDINHOS</span>
+        <span class="chip-status" id="status-chip">MESA ABERTA</span>
+      </div>
+      <div class="topbar-right">
+        <button class="code-chip" data-action="copy-code" title="Copiar código da mesa">MESA <b id="room-code">----</b></button>
+        <span class="conn" id="conn" title="conexão"><span class="conn-dot"></span><span id="conn-label">no ar</span></span>
+        <button class="btn btn-small btn-ghost" data-action="leave">VAZAR</button>
+      </div>
+    </header>
+
+    <div class="room-layout">
+      <div class="room-main">
+        <section id="lobby" class="lobby hidden">
+          <div class="zine taped lobby-card">
+            <h2 class="panel-title">MESA ABERTA</h2>
+            <p class="lobby-code-line">código da mesa: <button class="room-code-big" id="lobby-code" data-action="copy-code" title="Copiar código">----</button></p>
+            <p class="panel-note">manda o <b>link de convite</b> (ou o código) pro pessoal — quem abrir o link já cai na mesa, só digita o apelido. quando todo mundo sentar (ou não), o anfitrião aperta o começar — lugares vazios viram CPU.</p>
+            <div class="lobby-seats" id="lobby-seats"></div>
+            <div class="lobby-actions" id="lobby-actions"></div>
+            <p class="panel-note" id="lobby-wait"></p>
+          </div>
+        </section>
+
+        <section id="table-area" class="table-area hidden">
+          <div class="table" id="table">
+            <div class="seat-slot slot-top" id="seat-top"></div>
+            <div class="seat-slot slot-left" id="seat-left"></div>
+            <div class="seat-slot slot-right" id="seat-right"></div>
+            <div class="center">
+              <div class="pile" id="pile"></div>
+              <div class="pile-meta" id="pile-meta"></div>
+              <div class="center-note" id="center-note"></div>
+            </div>
+          </div>
+
+          <div class="self-bar">
+            <span class="self-name" id="self-name">você</span>
+            <span class="turn-chip hidden" id="turn-chip">SUA VEZ</span>
+          </div>
+
+          <div class="hand-zone">
+            <div class="combo-row">
+              <div class="combo-hint" id="combo-hint">toca nas cartas pra montar um arranjo</div>
+              <button class="link-btn hidden" data-action="clear-selection" id="clear-btn">limpar</button>
+            </div>
+            <div class="hand" id="hand" aria-label="Suas cartas"></div>
+            <div class="actions">
+              <button class="btn btn-yellow btn-big" data-action="play" id="btn-play" disabled>JOGAR</button>
+              <button class="btn btn-red btn-big" data-action="pass" id="btn-pass" disabled>PASSOU</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-panel">
+        <div class="side-head">
+          <span class="side-title">MURAL DA MESA</span>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="chips" id="quick-chips">
+          <button class="chip" data-action="quick-chat" data-text="DRU-DRU!">DRU-DRU!</button>
+          <button class="chip" data-action="quick-chat" data-text="MAMBAIA!">MAMBAIA!</button>
+          <button class="chip" data-action="quick-chat" data-text="RONALDO!">RONALDO!</button>
+          <button class="chip" data-action="quick-chat" data-text="BORA!">BORA!</button>
+          <button class="chip" data-action="quick-chat" data-text="TÔ LISO">TÔ LISO</button>
+          <button class="chip" data-action="quick-chat" data-text="PESOU!">PESOU!</button>
+          <button class="chip" data-action="quick-chat" data-text="CALMA, JOVEM">CALMA, JOVEM</button>
+          <button class="chip" data-action="quick-chat" data-text="ISSO É UM ASSALTO">ASSALTO</button>
+        </div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <input id="chat-input" type="text" maxlength="200" placeholder="manda uma mensagem…" aria-label="Mensagem">
+          <button class="btn btn-small btn-yellow" type="submit">ENVIAR</button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="result-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="zine taped overlay-card" id="overlay-card"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

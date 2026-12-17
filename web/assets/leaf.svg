@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" fill="#000">
+  <defs>
+    <path id="leaflet" d="M0 0 C-9 -10 -13 -26 -11 -38 L-15 -40 L-9 -44 L-13 -50 L-6 -51 L-8 -59 L0 -72 L8 -59 L6 -51 L13 -50 L9 -44 L15 -40 L11 -38 C13 -26 9 -10 0 0 Z"/>
+  </defs>
+  <g transform="translate(100 128)">
+    <use href="#leaflet" transform="rotate(-78) scale(.62)"/>
+    <use href="#leaflet" transform="rotate(78) scale(.62)"/>
+    <use href="#leaflet" transform="rotate(-52) scale(.82)"/>
+    <use href="#leaflet" transform="rotate(52) scale(.82)"/>
+    <use href="#leaflet" transform="rotate(-26) scale(.96)"/>
+    <use href="#leaflet" transform="rotate(26) scale(.96)"/>
+    <use href="#leaflet" transform="scale(1.14)"/>
+    <path d="M0 0 C2 20 -2 40 -14 58" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

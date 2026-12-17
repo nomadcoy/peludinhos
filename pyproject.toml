@@ -1,0 +1,15 @@
+[project]
+name = "peludinhos"
+version = "0.1.0"
+description = "Peludinhos — pôquer chinês open source, de boteco, feito na maloca."
+requires-python = ">=3.11"
+dependencies = [
+    "starlette>=0.37",
+    "uvicorn>=0.30",
+    "websockets>=12",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

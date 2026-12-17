@@ -1,0 +1,12 @@
+.git
+.gitignore
+.pytest_cache
+__pycache__
+*.pyc
+*.log
+.venv
+venv
+.env
+tests
+docs
+render.yaml
