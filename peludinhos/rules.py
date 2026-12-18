@@ -7,7 +7,7 @@ from typing import Iterable, Sequence
 
 from .cards import Card, RANKS
 
-FIVE_ORDER = ("straight", "flush", "full_house", "straight_flush")
+FIVE_ORDER = ("straight", "flush", "full_house", "four", "straight_flush")
 
 LABELS = {
     "single": "carta",
@@ -16,6 +16,7 @@ LABELS = {
     "straight": "sequência",
     "flush": "flush",
     "full_house": "full house",
+    "four": "quadra",
     "straight_flush": "straight flush",
 }
 
@@ -51,6 +52,8 @@ class Combo:
             return f"straight flush até {RANKS[self.strength[0]]}"
         if self.type == "flush":
             return f"flush (carta alta {RANKS[self.strength[0]]})"
+        if self.type == "four":
+            return f"quadra de {RANKS[self.strength[0]]} com {RANKS[self.strength[1]]}"
         return f"full house de {RANKS[self.strength[0]]} com {RANKS[self.strength[1]]}"
 
 
@@ -92,7 +95,9 @@ def classify(cards: Iterable[Card], *, allow_two_in_straight: bool = True) -> Co
     if straight and flush:
         return Combo("straight_flush", ordered, (uniq[-1],))
     if 4 in counts.values():
-        raise ComboError("Quadra não existe no Peludinhos: 4 iguais + 1 carta não é arranjo válido.")
+        quad = next(rank for rank, count in counts.items() if count == 4)
+        kicker = next(rank for rank in counts if rank != quad)
+        return Combo("four", ordered, (quad, kicker))
     if sorted(counts.values()) == [2, 3]:
         trip = next(rank for rank, count in counts.items() if count == 3)
         pair = next(rank for rank in counts if rank != trip)
@@ -102,7 +107,7 @@ def classify(cards: Iterable[Card], *, allow_two_in_straight: bool = True) -> Co
     if straight:
         return Combo("straight", ordered, (uniq[-1],))
     raise ComboError(
-        "Cinco cartas que não formam nada: precisa ser sequência, flush, full house ou straight flush."
+        "Cinco cartas que não formam nada: precisa ser sequência, flush, full house, quadra ou straight flush."
     )
 
 
