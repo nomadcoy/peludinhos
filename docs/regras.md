@@ -1,19 +1,19 @@
 # Regras do Peludinhos
 
-> Documento vivo. O que o Jaspion passou tá na seção 1; o que decidimos sozinho pra poder rodar tá na seção 2, esperando validação.
+> Documento vivo. O que o Jaspion passou tá na seção 1, já com retificações; o que decidimos sozinho pra poder rodar tá na seção 2, esperando validação.
 
 ## 1. Regras passadas pelo Jaspion
 
 - **Baralho:** um baralho completo (52 cartas), sem coringa.
 - **Jogadores:** 4 pessoas. Todas as cartas são divididas entre elas, 13 pra cada.
-- **Quem começa:** quem tem o **3 de ouros**, a *mambaia*, a menor carta do jogo.
-- **Ordem:** depois do primeiro, cada um joga na sequência de onde está sentado.
-- **Arranjos:** pode-se jogar arranjos de **2, 3 ou 5 cartas**, assim como **só uma** carta.
-- **Sem quadra:** não existe arranjo de quadra (4 iguais + kicker). Os arranjos de 5 são **sequência, flush, full house e straight flush** (confirmado pelo Jaspion em 17/12/2026).
-- **Valores:** os valores são os valores do pôquer.
+- **Quem começa:** quem tem o **3 de ouros**, a *visão dourada*, a menor carta do jogo.
+- **Ordem:** depois do primeiro, cada um joga na sequência de onde está sentado, em sentido anti-horário
+- **Arranjos:** pode-se jogar arranjos de **2 e 3 cartas de igual valor numérico* ou *5 cartas**, assim como **só uma** carta.
+- **Arranjos de 5 cartas:** Os arranjos de 5 são **sequência, flush, full house, quadra mais descarte e straight flush** (retificado em 18/12/2026).
+- **Valores:** a ordem de valores é 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < K < Q < A < 2.
 - **Como matar:** vai se matando dentro da sequência proposta, sempre do mesmo tipo. Ex.: *dupla (dru-dru) só mata com dupla*.
 - **Online:** mesas com 4 pessoas; 1, 2 ou 3 podem ser humanos, o resto joga no computador.
-- **Jargão:** *dru-dru* = dupla; *mambaia* = 3♦; *Ronaldo* = dama de paus (Q♣).
+- **Jargão:** *dru-dru* = dupla; *visão dourada* = 3♦; *Ronaldo* = dama de paus (Q♣), *mambaia* = Menor carta ainda não jogada
 
 ## 2. Decisões de implementação, validar com o Jaspion e com a turma da China
 
