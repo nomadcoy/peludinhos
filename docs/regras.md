@@ -21,13 +21,13 @@ Legenda: **Hoje** = como o app tá programado.
 
 | # | Pergunta | Hoje no app | Onde mexe |
 |---|----------|-------------|-----------|
-| 4 | Quem passa pode voltar a jogar na mesma rodada? | **Não.** Deve ser facultado ao jogador voltar a jogar após passar | `game.py` (`_advance`) |
-| 6 | Naipes desempatam? | **Não.** Naipes atualmente só definem quem abre (3♦). Arranjos de mesmo valor devem poder ser matados por naipes de maior valor, seguindo a sequencia ouros < copas < espadas < paus | `rules.py` (`beats`) |
-| 9 | O 2 pode entrar em sequência? | **Sim**, como carta mais alta (ex.: J-Q-K-A-2). A menor sequência é 3-4-5-6-7, tal assunto é controverso e demanda explicação ou possibilidade de seleção prévia ao início| `rules.py` (flag `allow_two_in_straight`) |
-| 11 | Como desempata full house / flush? | Atualmente Full house: pelo valor do trio, depois par. Flush: carta mais alta, depois a segunda, etc., deve ser pelo naipe do trio no full e pelo naipe do flush em caso de igualdade de valor das cinco cartas do arranjo | `rules.py` (`classify`) |
-| 12 | Quando a partida acaba? | Quando alguém esvazia a mão, **vence na hora**. Não continua pra decidir 2º e 3º lugar, deve-se implementar sistema de pontuação com valor de 30 pontos, a ser apresentado futuramente | `game.py` (`play`) |
-| 13 | Existe pontuação/placar? | **Não** ainda. O fim de jogo mostra só quem bateu e quantas cartas sobraram pra cada um, vide retificação proposta acima| `server.py` / `web/app.js` |
-| 16 | Empate de quem começa? | atualmente impossível: só existe um 3♦, deve-se implementar sistema de desempate por naipe | `game.py` (`deal`) |
+| 1 | Quem passa pode voltar a jogar na mesma rodada? | **Não.** Deve ser facultado ao jogador voltar a jogar após passar | `game.py` (`_advance`) |
+| 2 | Naipes desempatam? | **Não.** Naipes atualmente só definem quem abre (3♦). Arranjos de mesmo valor devem poder ser matados por naipes de maior valor, seguindo a sequencia ouros < copas < espadas < paus | `rules.py` (`beats`) |
+| 3 | O 2 pode entrar em sequência? | **Sim**, como carta mais alta (ex.: J-Q-K-A-2). A menor sequência é 3-4-5-6-7, tal assunto é controverso e demanda explicação ou possibilidade de seleção prévia ao início| `rules.py` (flag `allow_two_in_straight`) |
+| 4 | Como desempata full house / flush? | Atualmente Full house: pelo valor do trio, depois par. Flush: carta mais alta, depois a segunda, etc., deve ser pelo naipe do trio no full e pelo naipe do flush em caso de igualdade de valor das cinco cartas do arranjo | `rules.py` (`classify`) |
+| 5 | Quando a partida acaba? | Quando alguém esvazia a mão, **vence na hora**. Não continua pra decidir 2º e 3º lugar, deve-se implementar sistema de pontuação com valor de 30 pontos, a ser apresentado futuramente | `game.py` (`play`) |
+| 6 | Existe pontuação/placar? | **Não** ainda. O fim de jogo mostra só quem bateu e quantas cartas sobraram pra cada um, vide retificação proposta acima| `server.py` / `web/app.js` |
+| 7 | Empate de quem começa? | atualmente impossível: só existe um 3♦, deve-se implementar sistema de desempate por naipe | `game.py` (`deal`) |
 
 ### Termos que o app usa (ajustar se o jargão da mesa for outro)
 
