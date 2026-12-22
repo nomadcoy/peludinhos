@@ -63,12 +63,12 @@
         <h2 class="panel-title">COMO JOGA</h2>
         <ul class="rules-list">
           <li><b>52 cartas</b> divididas pra 4 pessoas — 13 pra cada, sem coringa.</li>
-          <li>Quem tem o <b>3♦ (a mambaia)</b> abre o jogo. A vez anda no sentido da mesa.</li>
-          <li>Manda <b>1, 2, 3 ou 5 cartas</b>: carta, <b>dru-dru</b>, trio ou um arranjo de pôquer (sequência, flush, full house ou straight flush — <b>quadra não existe</b>).</li>
+          <li>Quem tem o <b>3♦ (a visão dourada)</b> abre o jogo. A vez anda no sentido da mesa.</li>
+          <li>Manda <b>1, 2, 3 ou 5 cartas</b>: carta, <b>dru-dru</b>, trio ou um arranjo de pôquer (sequência, flush, full house, <b>quadra</b> ou straight flush).</li>
           <li>Pra <b>matar</b>, tem que ser do mesmo tamanho e maior. Dru-dru só cai pra dru-dru.</li>
           <li>Ninguém matou? <b>Mesada limpa</b> e quem mandou a última lidera de novo. Quem bater primeiro grita <b>PELUDINHOS!</b></li>
         </ul>
-        <p class="panel-note">jargão da casa: 3♦ é <b>mambaia</b>, dupla é <b>dru-dru</b> e a dama de paus é o <b>Ronaldo</b>. Regras em validação com o Jaspion — <code>docs/regras.md</code>.</p>
+        <p class="panel-note">jargão da casa: 3♦ é a <b>visão dourada</b>, <b>mambaia</b> é a menor carta ainda não jogada, dupla é <b>dru-dru</b> e a dama de paus é o <b>Ronaldo</b>. Valores: <b>3 &lt; … &lt; J &lt; K &lt; Q &lt; A &lt; 2</b>. Regras em <code>docs/regras.md</code>.</p>
       </div>
     </section>
 
@@ -132,6 +132,7 @@
             <div class="center">
               <div class="pile" id="pile"></div>
               <div class="pile-meta" id="pile-meta"></div>
+              <div class="mambaia-line" id="mambaia-line"></div>
               <div class="center-note" id="center-note"></div>
             </div>
           </div>

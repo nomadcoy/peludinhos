@@ -159,11 +159,13 @@ def snapshot(room: Room, viewer_seat: int | None) -> dict:
                 "size": game.current_play.size,
                 "owner": game.current_owner,
             }
+        mambaia = game.mambaia
         game_payload = {
             "turn": game.turn,
             "currentPlay": current_play,
             "passed": sorted(game.passed),
             "mustInclude": None if game.mambaia_played else MAMBAIA.code,
+            "mambaia": mambaia.code if mambaia is not None else None,
             "winner": game.winner,
             "yourTurn": viewer_seat is not None and game.turn == viewer_seat and game.winner is None,
         }
@@ -217,7 +219,7 @@ def _start_game(room: Room) -> None:
     room.game = Game.deal()
     room.status = "playing"
     _log(room, "system", "— NOVA PARTIDA — 52 cartas na mesa, 13 pra cada um. —")
-    _log(room, "system", f"{_name_of(room, room.game.turn)} abre o jogo com a mambaia (3♦).", room.game.turn)
+    _log(room, "system", f"{_name_of(room, room.game.turn)} abre o jogo com a visão dourada (3♦).", room.game.turn)
 
 
 def _auto_step(room: Room) -> bool:

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 RANKS = ("3", "4", "5", "6", "7", "8", "9", "10", "J", "K", "Q", "A", "2")
-SUITS = ("♦","♥","♠","♣")
+SUITS = ("♦", "♥", "♠", "♣")
 RANK_INDEX = {rank: i for i, rank in enumerate(RANKS)}
 SUIT_INDEX = {suit: i for i, suit in enumerate(SUITS)}
 

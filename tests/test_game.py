@@ -159,6 +159,50 @@ def test_legal_combos_respects_current_play() -> None:
     assert all(c.strength[0] > 1 for c in legal)
 
 
+def test_mambaia_is_lowest_card_not_played_yet() -> None:
+    game = game_with(
+        [
+            ["3♦", "3♥", "4♦", "7♣"],
+            ["3♠", "5♦", "8♣", "9♣"],
+            ["3♣", "6♦", "10♣", "J♣"],
+            ["4♥", "6♣", "Q♦", "K♣"],
+        ],
+        starter=0,
+        mambaia_played=False,
+    )
+    assert game.mambaia == Card.parse("3♦")
+    game.play(0, cards("3♦"))
+    assert game.mambaia == Card.parse("3♥")
+    for seat in (1, 2, 3):
+        game.pass_turn(seat)
+    game.play(0, cards("3♥"))
+    assert game.mambaia == Card.parse("3♠")
+    for seat in (1, 2, 3):
+        game.pass_turn(seat)
+    game.play(0, cards("4♦"))
+    assert game.mambaia == Card.parse("3♠")
+
+
+def test_quadra_is_playable_and_dies_to_straight_flush() -> None:
+    game = game_with(
+        [
+            ["6♦", "6♣", "6♠", "6♥", "3♣", "2♥"],
+            ["9♠", "10♠", "J♠", "Q♠", "K♠", "2♦"],
+            ["3♦", "4♦", "5♦", "7♦", "8♦"],
+            ["4♣", "5♣", "7♣", "8♣", "9♣"],
+        ],
+        starter=0,
+    )
+    events = game.play(0, cards("6♦", "6♣", "6♠", "6♥", "3♣"))
+    assert events[0]["type"] == "four"
+    assert events[0]["label"] == "quadra de 6 com 3"
+    assert game.turn == 1
+    events = game.play(1, cards("9♠", "10♠", "J♠", "Q♠", "K♠"))
+    assert events[0]["type"] == "straight_flush"
+    assert game.turn == 2
+    assert game.current_owner == 1
+
+
 def test_five_card_same_category_only_mode() -> None:
     game = game_with(
         [

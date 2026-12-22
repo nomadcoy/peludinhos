@@ -13,7 +13,7 @@
 - **Jogar solo** contra 3 CPUs, direto no navegador.
 - **Criar mesa** e mandar o código de 4 letras pros amigos.
 - **Entrar numa mesa** pelo código; até 4 pessoas; lugares vazios viram CPU quando o anfitrião começa.
-- **Partida completa**: 3♦ (a *mambaia*) abre o jogo, arranjos de 1, 2, 3 ou 5 cartas, dru-dru só mata dru-dru, mesada limpa quando todos passam, quem esvazia a mão primeiro bate.
+- **Partida completa**: 3♦ (a *visão dourada*) abre o jogo, arranjos de 1, 2, 3 ou 5 cartas, dru-dru só mata dru-dru, quadra vale, mesada limpa quando todos passam, quem esvazia a mão primeiro bate.
 - **Reconexão automática**: se a página recarregar ou a conexão cair, você volta pro seu lugar com a mesma mão; enquanto você tá fora, o CPU segura as pontas.
 - **Mural da mesa** com o histórico da partida e chat (com jargão da casa em botão).
 - **Estética zine/pixo**: stencil, fita crepe, xerox, cigarro, folha, parede de república.
@@ -74,27 +74,27 @@ Alternativas: qualquer host que rode Python/Docker com WebSocket funciona (tem u
 ## Como joga
 
 1. Baralho completo (52 cartas, sem coringa) dividido pra 4 pessoas — 13 pra cada.
-2. Quem tem o **3♦ (a mambaia)** abre o jogo. A vez anda no sentido da mesa.
-3. Dá pra jogar **1, 2, 3 ou 5 cartas**: carta, **dru-dru** (dupla), trio, ou um arranjo de pôquer (sequência, flush, full house ou straight flush — **quadra não existe**).
+2. Quem tem o **3♦ (a visão dourada)** abre o jogo. A vez anda no sentido da mesa.
+3. Dá pra jogar **1, 2, 3 ou 5 cartas**: carta, **dru-dru** (dupla), trio, ou um arranjo de pôquer (sequência, flush, full house, **quadra** ou straight flush).
 4. Pra **matar**, o arranjo tem que ser do mesmo tamanho e maior. Dru-dru só cai pra dru-dru.
 5. Quem não mata, passa. Se ninguém matar, a **mesada limpa** e quem jogou por último lidera de novo.
 6. Quem esvaziar a mão primeiro grita **PELUDINHOS!** e leva a mesa.
 
-Jargão: **mambaia** = 3♦ · **dru-dru** = dupla · **Ronaldo** = dama de paus (Q♣).
+Jargão: **visão dourada** = 3♦ · **mambaia** = menor carta ainda não jogada · **dru-dru** = dupla · **Ronaldo** = dama de paus (Q♣).
 
-### Hipóteses ainda em validação
+### Regras atuais (retificadas no PR #1 do Kassio)
 
-Essas decisões estão implementadas, mas precisam do aval do Jaspion (e podem virar configuração ou mudar):
-
-- Ordem das cartas: `3 < 4 < … < K < A < 2` (o 2 é a mais alta, já que o 3♦ é a menor).
+- Ordem das cartas: `3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < K < Q < A < 2` — **Q (dama) acima do K (rei)**, o 2 é a mais alta e o 3 a menor.
+- Ordem dos naipes: `♦ < ♥ < ♠ < ♣` (por enquanto só ordena a mão; desempate por naipe ainda não vale).
+- Arranjos de 5 seguem a hierarquia do pôquer: straight < flush < full house < **quadra (4 iguais + kicker)** < straight flush.
 - A primeira jogada do jogo precisa **conter** o 3♦.
 - Pode passar mesmo tendo jogo? Hoje sim (menos pra quem lidera a mesada).
 - Quem passa fica fora da rodada até a mesada limpar.
-- Naipes não desempatam nada; dois arranjos do mesmo valor não se matam.
-- Arranjos de 5 seguem a hierarquia do pôquer: straight < flush < full house < straight flush. Quadra não existe (confirmado pelo Jaspion).
-- O 2 pode entrar em sequência como carta mais alta (J-Q-K-A-2).
+- O 2 pode entrar em sequência como carta mais alta (J-K-Q-A-2).
 - A partida acaba na hora que alguém bate (sem placar por posição).
 - "Ronaldo" (Q♣) é só apelido decorativo — ainda não tem poder especial.
+
+Ainda **pendentes de retificação** (propostas na seção 2 de [`docs/regras.md`](docs/regras.md), não implementadas): desempate por naipe, voltar a jogar depois de passar, placar de 30 pontos, desempate de quem começa e escolha da regra do 2 em sequência.
 
 A lista completa, com o que já foi confirmado, tá em [`docs/regras.md`](docs/regras.md). Concorda/discorda? Abre uma issue ou manda pro Jaspion responder.
 
@@ -102,7 +102,7 @@ A lista completa, com o que já foi confirmado, tá em [`docs/regras.md`](docs/r
 
 ```
 peludinhos/
-  cards.py     baralho, cartas, mambaia e Ronaldo
+  cards.py     baralho, cartas, visão dourada e Ronaldo
   rules.py     classificação dos arranjos (1/2/3/5), comparação e "mata"
   game.py      motor da partida: distribuição, turnos, passes, mesada limpa, vitória
   bot.py       CPU maloqueiro que joga barato e segura os A/2

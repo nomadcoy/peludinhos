@@ -67,6 +67,7 @@ def test_solo_game_has_three_bots_and_thirteen_cards(client, monkeypatch) -> Non
         assert all(seat["name"] for seat in state["seats"])
         assert state["game"]["winner"] is None
         assert state["game"]["mustInclude"] == "3♦"
+        assert state["game"]["mambaia"] == "3♦"
 
 
 def test_create_join_start_and_first_play(client, monkeypatch) -> None:
@@ -106,7 +107,7 @@ def test_create_join_start_and_first_play(client, monkeypatch) -> None:
         sockets[starter].send_json({"type": "play", "cards": [other_card]})
         error = sockets[starter].receive_json()
         assert error["type"] == "error"
-        assert "mambaia" in error["message"]
+        assert "visão dourada" in error["message"]
 
         sockets[starter].send_json({"type": "play", "cards": ["3♦"]})
         updated = receive_all(sockets)
@@ -114,6 +115,7 @@ def test_create_join_start_and_first_play(client, monkeypatch) -> None:
             assert state["game"]["currentPlay"]["owner"] == starter
             assert state["game"]["turn"] == (starter + 1) % 4
             assert state["seats"][starter]["cardsLeft"] == 12
+            assert state["game"]["mambaia"] == "3♥"
             if index == starter:
                 assert "3♦" not in state["you"]["hand"]
                 assert len(state["you"]["hand"]) == 12

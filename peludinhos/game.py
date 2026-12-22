@@ -4,7 +4,7 @@ import random
 from dataclasses import dataclass, field
 from typing import Sequence
 
-from .cards import MAMBAIA, Card, full_deck
+from .cards import MAMBAIA, RANKS, SUITS, Card, full_deck
 from .rules import Combo, ComboError, beats, classify, enumerate_combos
 
 PLAYERS = 4
@@ -23,6 +23,7 @@ class Game:
     current_owner: int | None = None
     passed: set[int] = field(default_factory=set)
     mambaia_played: bool = False
+    played: set[Card] = field(default_factory=set)
     winner: int | None = None
     allow_two_in_straight: bool = True
     cross_category_five: bool = True
@@ -67,6 +68,15 @@ class Game:
     @property
     def must_include(self) -> Card | None:
         return None if self.mambaia_played else MAMBAIA
+
+    @property
+    def mambaia(self) -> Card | None:
+        for rank in RANKS:
+            for suit in SUITS:
+                card = Card(rank, suit)
+                if card not in self.played:
+                    return card
+        return None
 
     def _advance(self, events: list[dict], after: int) -> None:
         candidate = (after + 1) % PLAYERS
@@ -114,7 +124,7 @@ class Game:
                 raise GameError(f"Você não tem {card} na mão.")
         combo = classify(cards, allow_two_in_straight=self.allow_two_in_straight)
         if not self.mambaia_played and MAMBAIA not in cards:
-            raise GameError("A primeira jogada do jogo tem que levar a mambaia (3♦).")
+            raise GameError("A primeira jogada do jogo tem que levar a visão dourada (3♦).")
         if self.current_play is not None and not beats(
             combo, self.current_play, cross_category_five=self.cross_category_five
         ):
@@ -123,6 +133,7 @@ class Game:
             )
         for card in cards:
             hand.remove(card)
+        self.played.update(cards)
         if MAMBAIA in cards:
             self.mambaia_played = True
         self.current_play = combo

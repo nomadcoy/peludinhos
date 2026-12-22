@@ -1112,7 +1112,7 @@ code {
   max-width: 320px;
   line-height: 1.35;
 }
-.center-note.mambaia {
+.center-note.destaque {
   color: var(--ink);
   background: var(--yellow);
   padding: 4px 10px;
@@ -1120,6 +1120,19 @@ code {
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
   transform: rotate(-1deg);
   max-width: 280px;
+}
+.mambaia-line {
+  font-family: var(--font-stencil);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9b09a;
+  border: 1.5px dashed rgba(239, 232, 213, 0.24);
+  padding: 3px 10px 1px;
+  transform: rotate(-1deg);
+}
+.mambaia-line:empty {
+  display: none;
 }
 .center-note.yourturn {
   color: var(--yellow);
@@ -1188,9 +1201,12 @@ code {
   color: var(--paper);
   white-space: nowrap;
 }
-.card.is-mambaia .tag {
+.card.is-vision .tag {
   background: var(--yellow);
   color: var(--ink);
+  font-size: max(6.5px, calc(var(--cw) * 0.115));
+  letter-spacing: 0.05em;
+  padding: 1px 3px 0;
 }
 .card.is-ronaldo .tag {
   background: var(--red);
