@@ -11,7 +11,6 @@
 - **Arranjos:** pode-se jogar arranjos de **2 e 3 cartas de igual valor numérico* ou *5 cartas**, assim como **só uma** carta.
 - **Arranjos de 5 cartas:** Os arranjos de 5 são, em ordem de valor **sequência < flush < full house < quadra mais descarte < straight flush**, Arranjo de 5 de um tipo mata arranjo de 5 de outro. (retificado em 18/12/2026).
 - **Valores:** a ordem de valores é 3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < K < Q < A < 2.
-- **Naipes:** em empate de valor, a ordem é ♦ < ♥ < ♠ < ♣. Em cartas soltas e duplas, compara-se o naipe da carta mais alta; em arranjos de 5 do mesmo tipo, comparam-se os valores primeiro e, se empatarem, o naipe da carta mais alta. Trincas de mesmo valor não empatam durante a partida, pois as cartas de um trio possível impedem outro jogador de ter outro trio igual.
 - **Como matar:** vai se matando dentro da sequência proposta, sempre do mesmo tipo. Ex.: *dupla (dru-dru) só mata com dupla*. Pode-se passar mesmo possuindo carta ou arranjo que mata. Quando todos os outros 3 passam. Quem jogou por último lidera a próxima rodada com qualquer arranjo
 - **Online:** mesas com 4 pessoas; 1, 2 ou 3 podem ser humanos, o resto joga no computador.
 - **Jargão:** *dru-dru* = dupla; *visão dourada* = 3♦; *Ronaldo* = dama de paus (Q♣), *mambaia* = Menor carta ainda não jogada
@@ -23,9 +22,9 @@ Legenda: **Hoje** = como o app tá programado.
 | # | Pergunta | Hoje no app | Onde mexe |
 |---|----------|-------------|-----------|
 | 1 | Quem passa pode voltar a jogar na mesma rodada? | **Não.** Deve ser facultado ao jogador voltar a jogar após passar | `game.py` (`_advance`) |
-| 2 | Naipes desempatam? | **Sim.** Primeiro compara-se o valor; em empate, vale ♦ < ♥ < ♠ < ♣. Cartas soltas e duplas usam o naipe da carta mais alta; arranjos de 5, os valores primeiro e depois o naipe da carta mais alta | `rules.py` (`beats`) |
+| 2 | Naipes desempatam? | **Não.** Naipes atualmente só definem quem abre (3♦). Arranjos de mesmo valor devem poder ser matados por naipes de maior valor, seguindo a sequencia ouros < copas < espadas < paus | `rules.py` (`beats`) |
 | 3 | O 2 pode entrar em sequência? | **Sim**, como carta mais alta (ex.: J-Q-K-A-2). A menor sequência é 3-4-5-6-7, tal assunto é controverso e demanda explicação ou possibilidade de seleção prévia ao início| `rules.py` (flag `allow_two_in_straight`) |
-| 4 | Como desempata full house / flush? | Full house: pelo valor do trio, depois do par e, em empate, pelo naipe da carta mais alta. Flush: pelas cartas em ordem decrescente de valor e, em empate, pelo naipe do flush | `rules.py` (`classify`) |
+| 4 | Como desempata full house / flush? | Atualmente Full house: pelo valor do trio, depois par. Flush: carta mais alta, depois a segunda, etc., deve ser pelo naipe do trio no full e pelo naipe do flush em caso de igualdade de valor das cinco cartas do arranjo | `rules.py` (`classify`) |
 | 5 | Quando a partida acaba? | Quando alguém esvazia a mão, **vence na hora**. Não continua pra decidir 2º e 3º lugar, deve-se implementar sistema de pontuação com valor de 30 pontos, a ser apresentado futuramente | `game.py` (`play`) |
 | 6 | Existe pontuação/placar? | **Não** ainda. O fim de jogo mostra só quem bateu e quantas cartas sobraram pra cada um, vide retificação proposta acima| `server.py` / `web/app.js` |
 | 7 | Empate de quem começa? | atualmente impossível: só existe um 3♦, deve-se implementar sistema de desempate por naipe | `game.py` (`deal`) |
@@ -45,11 +44,13 @@ Preenche aqui conforme o Jaspion for confirmando/corrigindo (ou abre uma issue):
 - [X] #2 primeira jogada contém três de ouros
 - [X] #3 pode passar tendo jogo
 - [ ] #4 quem passou sai da rodada
-- [X] #6 naipes desempatam depois do valor: ♦ < ♥ < ♠ < ♣ (29/12/2026)
+- [ ] #6 naipes não desempatam
 - [ ] #8 arranjos de 5: hierarquia de pôquer entre tipos
 - [X] #9 o 2 entra em sequência
 - [ ] #12 fim de jogo e pontuação
+- [ ] #14 Ronaldo tem poder?
+- [ ] existe algum valor originário do truco? (p.ex.: 7 de ouros ou zap têm valor especial?)
 - [Pendente] Jargões e nomes de jogadas (o que mais a mesa fala?)
 - [Pendente] Regras que faltaram (algo sobre "bomba", "mambaia", contagem de cartas, revanche?)
 
-_Última atualização: 29/12/2026 - naipes desempatarão depois do valor
+_Última atualização: 18/12/2026 - reinserida a quadra, alterada ordem dos valores e naipes
