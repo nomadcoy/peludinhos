@@ -109,28 +109,6 @@ def test_pair_only_dies_to_higher_pair() -> None:
     assert game.turn == 2
 
 
-def test_same_value_single_and_pair_can_be_killed_by_suit() -> None:
-    single_game = game_with([
-        ["8♥", "4♦"],
-        ["8♠", "5♦"],
-        ["6♥"],
-        ["7♠"],
-    ])
-    single_game.play(0, cards("8♥"))
-    single_game.play(1, cards("8♠"))
-    assert single_game.current_owner == 1
-
-    pair_game = game_with([
-        ["9♦", "9♥", "4♦"],
-        ["9♣", "9♠", "5♦"],
-        ["6♥"],
-        ["7♠"],
-    ])
-    pair_game.play(0, cards("9♦", "9♥"))
-    pair_game.play(1, cards("9♣", "9♠"))
-    assert pair_game.current_owner == 1
-
-
 def test_winner_when_hand_empties() -> None:
     game = game_with([
         ["3♦", "5♦"],

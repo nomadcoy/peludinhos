@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from peludinhos.cards import Card
+from peludinhos.cards import RANK_INDEX, Card
 from peludinhos.rules import ComboError, beats, classify, enumerate_combos
 
 
@@ -19,7 +19,7 @@ def test_single_pair_triple_classification() -> None:
     dru = combo("7♦", "7♣")
     assert dru.type == "pair"
     assert dru.label == "dru-dru"
-    assert dru.strength == (4, 3)
+    assert dru.strength == (4,)
     tri = combo("7♦", "7♣", "7♠")
     assert tri.type == "triple"
     assert tri.strength == (4,)
@@ -52,6 +52,7 @@ def test_duplicate_cards_rejected() -> None:
         (("J♥", "Q♠", "K♦", "A♣", "2♠"), "straight"),
         (("3♠", "6♠", "9♠", "Q♠", "2♠"), "flush"),
         (("9♦", "9♣", "9♠", "4♥", "4♣"), "full_house"),
+        (("K♦", "K♣", "K♠", "K♥", "3♣"), "four"),
         (("6♣", "7♣", "8♣", "9♣", "10♣"), "straight_flush"),
     ],
 )
@@ -73,38 +74,15 @@ def test_junk_five_cards_rejected(codes) -> None:
         combo(*codes)
 
 
-@pytest.mark.parametrize(
-    "codes",
-    [
-        ("K♦", "K♣", "K♠", "K♥", "3♣"),
-        ("K♦", "K♣", "K♠", "K♥", "A♣"),
-    ],
-)
-def test_four_of_a_kind_is_a_valid_five_card_arrangement(codes) -> None:
-    quad = combo(*codes)
+def test_four_of_a_kind_is_quadra() -> None:
+    quad = combo("6♦", "6♣", "6♠", "6♥", "3♣")
     assert quad.type == "four"
-    assert quad.size == 5
-
-
-def test_higher_four_of_a_kind_beats_lower_four_of_a_kind() -> None:
-    quad_sixes = combo("6♦", "6♣", "6♠", "6♥", "3♣")
-    quad_sevens = combo("7♦", "7♣", "7♠", "7♥", "4♣")
-    assert beats(quad_sevens, quad_sixes)
-    assert not beats(quad_sixes, quad_sevens)
-
-
-def test_four_of_a_kind_beats_full_house() -> None:
-    quad_sixes = combo("6♦", "6♣", "6♠", "6♥", "3♣")
-    full_house = combo("5♦", "5♣", "5♠", "4♦", "4♣")
-    assert beats(quad_sixes, full_house)
-    assert not beats(full_house, quad_sixes)
-
-
-def test_four_of_a_kind_loses_to_straight_flush() -> None:
-    quad_sixes = combo("6♦", "6♣", "6♠", "6♥", "3♦")
-    straight_flush = combo("10♣", "J♣", "K♣", "Q♣", "A♣")
-    assert beats(straight_flush, quad_sixes)
-    assert not beats(quad_sixes, straight_flush)
+    assert quad.label == "quadra"
+    assert quad.strength == (RANK_INDEX["6"], RANK_INDEX["3"])
+    assert quad.describe() == "quadra de 6 com 3"
+    quad_ace = combo("6♦", "6♣", "6♠", "6♥", "A♣")
+    assert beats(quad_ace, quad)
+    assert not beats(quad, quad_ace)
 
 
 def test_two_in_sequence_is_configurable() -> None:
@@ -126,19 +104,10 @@ def test_pair_only_beats_same_type_higher() -> None:
     trio_sevens = combo("7♦", "7♣", "7♠")
     assert beats(pair_eights, pair_sevens)
     assert not beats(pair_sevens, pair_eights)
-    assert beats(pair_sevens, combo("7♠", "7♥"))
+    assert not beats(pair_sevens, combo("7♠", "7♥"))
     assert not beats(single_two, pair_sevens)
     assert not beats(trio_sevens, pair_sevens)
     assert not beats(pair_sevens, single_two)
-
-
-def test_suit_breaks_single_and_pair_ties_after_rank() -> None:
-    assert beats(combo("8♠"), combo("8♥"))
-    assert beats(combo("8♠"), combo("8♦"))
-    assert not beats(combo("8♠"), combo("8♣"))
-    assert beats(combo("8♠"), combo("7♣"))
-    assert beats(combo("9♦", "9♣"), combo("9♦", "9♥"))
-    assert not beats(combo("9♦", "9♠"), combo("10♦", "10♥"))
 
 
 def test_single_two_beats_single_ace() -> None:
@@ -151,6 +120,13 @@ def test_triple_comparison() -> None:
     assert not beats(combo("8♦", "8♣", "8♠"), combo("8♥", "8♠", "8♦"))
 
 
+def test_queen_beats_king_in_new_order() -> None:
+    assert beats(combo("Q♠"), combo("K♠"))
+    assert not beats(combo("K♠"), combo("Q♠"))
+    assert beats(combo("Q♠", "Q♥"), combo("K♦", "K♣"))
+    assert beats(combo("A♠"), combo("Q♠"))
+
+
 def test_five_card_comparisons() -> None:
     straight_low = combo("3♦", "4♣", "5♠", "6♥", "7♣")
     straight_high = combo("4♦", "5♣", "6♠", "7♥", "8♣")
@@ -160,6 +136,8 @@ def test_five_card_comparisons() -> None:
     full_low = combo("3♦", "3♣", "3♠", "4♥", "4♣")
     full_high = combo("4♦", "4♣", "4♠", "3♥", "3♣")
     full_trips = combo("5♦", "5♣", "5♠", "2♥", "2♣")
+    four_low_kicker = combo("6♦", "6♣", "6♠", "6♥", "3♣")
+    four_high_kicker = combo("6♦", "6♣", "6♠", "6♥", "A♣")
     straight_flush = combo("3♣", "4♣", "5♣", "6♣", "7♣")
 
     assert beats(straight_high, straight_low)
@@ -168,30 +146,15 @@ def test_five_card_comparisons() -> None:
     assert beats(flush_low, straight_top)
     assert beats(full_high, full_low)
     assert beats(full_trips, full_high)
-    assert beats(straight_flush, full_trips)
+    assert beats(four_low_kicker, full_trips)
+    assert beats(four_high_kicker, four_low_kicker)
+    assert beats(straight_flush, four_high_kicker)
     assert beats(straight_flush, flush_high)
     assert not beats(straight_low, flush_low)
     assert not beats(straight_low, straight_low)
     assert not beats(flush_high, full_low)
-
-
-def test_suit_breaks_ties_for_five_card_arrangements() -> None:
-    straight_spade = combo("3♦", "4♥", "5♦", "6♥", "7♠")
-    straight_club = combo("3♥", "4♦", "5♥", "6♦", "7♣")
-    assert beats(straight_club, straight_spade)
-    assert not beats(straight_spade, straight_club)
-
-    flush_spade = combo("3♠", "5♠", "7♠", "9♠", "J♠")
-    flush_club = combo("3♣", "5♣", "7♣", "9♣", "J♣")
-    assert beats(flush_club, flush_spade)
-
-    full_spade = combo("9♦", "9♥", "9♠", "4♦", "4♥")
-    full_club = combo("9♦", "9♥", "9♣", "4♠", "4♣")
-    assert beats(full_club, full_spade)
-
-    straight_flush_spade = combo("3♠", "4♠", "5♠", "6♠", "7♠")
-    straight_flush_club = combo("3♣", "4♣", "5♣", "6♣", "7♣")
-    assert beats(straight_flush_club, straight_flush_spade)
+    assert not beats(full_trips, four_low_kicker)
+    assert not beats(four_low_kicker, four_low_kicker)
 
 
 def test_five_card_same_category_only_mode() -> None:

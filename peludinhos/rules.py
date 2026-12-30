@@ -75,11 +75,11 @@ def classify(cards: Iterable[Card], *, allow_two_in_straight: bool = True) -> Co
     ordered = _ordered(cards)
     idxs = sorted(c.rank_index for c in cards)
     if n == 1:
-        return Combo("single", ordered, (idxs[0], ordered[0].suit_index))
+        return Combo("single", ordered, (idxs[0],))
     if n == 2:
         if idxs[0] != idxs[1]:
             raise ComboError("Dru-dru é duas cartas do mesmo valor.")
-        return Combo("pair", ordered, (idxs[0], max(c.suit_index for c in cards)))
+        return Combo("pair", ordered, (idxs[0],))
     if n == 3:
         if len(set(idxs)) != 1:
             raise ComboError("Trio é três cartas do mesmo valor.")
@@ -93,24 +93,19 @@ def classify(cards: Iterable[Card], *, allow_two_in_straight: bool = True) -> Co
         straight = False
 
     if straight and flush:
-        strength = (uniq[-1], max(c.suit_index for c in cards if c.rank_index == uniq[-1]))
-        return Combo("straight_flush", ordered, strength)
+        return Combo("straight_flush", ordered, (uniq[-1],))
     if 4 in counts.values():
         quad = next(rank for rank, count in counts.items() if count == 4)
         kicker = next(rank for rank in counts if rank != quad)
-        strength = (quad, kicker, max(c.suit_index for c in cards if c.rank_index == quad))
-        return Combo("four", ordered, strength)
+        return Combo("four", ordered, (quad, kicker))
     if sorted(counts.values()) == [2, 3]:
         trip = next(rank for rank, count in counts.items() if count == 3)
         pair = next(rank for rank in counts if rank != trip)
-        strength = (trip, pair, max(c.suit_index for c in cards if c.rank_index == trip))
-        return Combo("full_house", ordered, strength)
+        return Combo("full_house", ordered, (trip, pair))
     if flush:
-        strength = (*sorted(idxs, reverse=True), ordered[0].suit_index)
-        return Combo("flush", ordered, strength)
+        return Combo("flush", ordered, tuple(sorted(idxs, reverse=True)))
     if straight:
-        strength = (uniq[-1], max(c.suit_index for c in cards if c.rank_index == uniq[-1]))
-        return Combo("straight", ordered, strength)
+        return Combo("straight", ordered, (uniq[-1],))
     raise ComboError(
         "Cinco cartas que não formam nada: precisa ser sequência, flush, full house, quadra ou straight flush."
     )
